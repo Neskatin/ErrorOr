@@ -1,5 +1,5 @@
 # =============================================================================
-# Makefile for ErrorOr
+# Makefile for SecureHive.ErrorOr
 #
 # Shortcuts for the common development commands. Run `make` or `make help`
 # to list all targets.

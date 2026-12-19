@@ -2,7 +2,7 @@
 # Workflow: pr.yml
 #
 # Purpose:
-#   Pull request validation for ErrorOr.
+#   Pull request validation for SecureHive.ErrorOr.
 #
 # Supports:
 #   - GitHub-hosted runners

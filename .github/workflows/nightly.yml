@@ -2,7 +2,7 @@
 # Workflow: nightly.yml
 #
 # Purpose:
-#   Nightly validation for ErrorOr.
+#   Nightly validation for SecureHive.ErrorOr.
 #
 # Supports:
 #   - GitHub-hosted runners

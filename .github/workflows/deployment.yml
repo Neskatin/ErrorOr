@@ -2,7 +2,7 @@
 # Workflow: deployment.yml
 #
 # Purpose:
-#   Deployment workflow for ErrorOr.
+#   Deployment workflow for SecureHive.ErrorOr.
 #
 # Supports:
 #   - GitHub-hosted runners
