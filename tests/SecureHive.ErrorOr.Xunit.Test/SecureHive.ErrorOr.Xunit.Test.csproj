@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>SecureHive.ErrorOr.Xunit.Test</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\SecureHive.ErrorOr.Xunit\SecureHive.ErrorOr.Xunit.csproj"/>
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>SecureHive.ErrorOr.Analyzers.Test</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\SecureHive.ErrorOr.Analyzers\SecureHive.ErrorOr.Analyzers.csproj"/>
+    <ProjectReference Include="..\..\src\SecureHive.ErrorOr\SecureHive.ErrorOr.csproj"/>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp"/>
+  </ItemGroup>
+
+</Project>
