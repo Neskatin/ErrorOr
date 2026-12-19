@@ -1,4 +1,4 @@
-# Change Log - Blueprint.Dotnet
+# Change Log - ErrorOr
 
 All notable changes to this project will be documented in this file.
 
