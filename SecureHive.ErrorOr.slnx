@@ -1,8 +1,4 @@
 <Solution>
-  <Folder Name="/benchmarks/">
-    <File Path="benchmarks\README.md" />
-    <Project Path="benchmarks/SecureHive.ErrorOr.Benchmarks/SecureHive.ErrorOr.Benchmarks.csproj" />
-  </Folder>
   <Folder Name="/docs/">
     <File Path=".github\pull_request_template.md" />
     <File Path=".dockerignore" />
