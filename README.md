@@ -272,3 +272,7 @@ AssertErrorOr.ContainsErrorMetadata(new Dictionary<string, object> { { "id", 1 }
 ## Changelog
 
 For a detailed list of changes and version history, please see the [CHANGELOG.md](./CHANGELOG.md) file.
+
+## Credits
+
+This project is inspired by [ErrorOr](https://github.com/error-or/error-or). Special thanks to its authors and contributors for pioneering the `ErrorOr` pattern in C# and inspiring the design of this library.
