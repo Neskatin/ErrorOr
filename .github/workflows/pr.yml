@@ -61,7 +61,6 @@ jobs:
       lint: true
       test: true
       testRunner: mtp
-      nugetLockFile: true
       nugetAuditEnabled: false
       publishTargets: >-
         [
