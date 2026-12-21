@@ -18,11 +18,11 @@ A lightweight, discriminated union library for C# that represents the outcome of
 
 ## Installation
 
-The packages are published to GitHub Packages. Add the feed once with a personal access token with the `read:packages` scope:
-
 ```bash
-dotnet nuget add source https://nuget.pkg.github.com/Neskatin/index.json -n GitHub -u <github-user> -p <token> --store-password-in-clear-text
 dotnet add package SecureHive.ErrorOr
+dotnet add package SecureHive.ErrorOr.Analyzers
+dotnet add package SecureHive.ErrorOr.Http
+dotnet add package SecureHive.ErrorOr.Xunit
 ```
 
 ## Getting Started
