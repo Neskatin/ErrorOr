@@ -19,7 +19,7 @@
 #   - Manual: workflow_dispatch
 #
 # Templates:
-#   - Neskatin/Workflows@v1.0.0
+#   - Neskatin/Workflows@v1.0.1
 # =============================================================================
 
 name: Nightly
@@ -46,7 +46,7 @@ jobs:
   validation:
     name: "Nightly: Validation"
     if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || github.event_name == 'schedule')
-    uses: Neskatin/Workflows/.github/workflows/build-dotnet.yml@v1.0.0
+    uses: Neskatin/Workflows/.github/workflows/build-dotnet.yml@v1.0.1
     with:
       rootDirectory: .
       lint: true

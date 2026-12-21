@@ -17,7 +17,7 @@
 #   - Manual: workflow_dispatch
 #
 # Templates:
-#   - Neskatin/Workflows@v1.0.0
+#   - Neskatin/Workflows@v1.0.1
 # =============================================================================
 
 name: PR Validation
@@ -43,7 +43,7 @@ jobs:
   # ============================================================
   version:
     name: "PR: Version"
-    uses: Neskatin/Workflows/.github/workflows/build-version.yml@v1.0.0
+    uses: Neskatin/Workflows/.github/workflows/build-version.yml@v1.0.1
     with:
       rootDirectory: .
 
@@ -55,7 +55,7 @@ jobs:
   build:
     name: "PR: Build"
     needs: version
-    uses: Neskatin/Workflows/.github/workflows/build-dotnet.yml@v1.0.0
+    uses: Neskatin/Workflows/.github/workflows/build-dotnet.yml@v1.0.1
     with:
       rootDirectory: .
       lint: true
