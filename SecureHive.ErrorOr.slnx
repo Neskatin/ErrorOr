@@ -31,8 +31,16 @@
   </Folder>
   <Folder Name="/src/">
     <File Path="src\Directory.Build.props" />
+    <Project Path="src/SecureHive.ErrorOr.Analyzers/SecureHive.ErrorOr.Analyzers.csproj" />
+    <Project Path="src/SecureHive.ErrorOr.Http/SecureHive.ErrorOr.Http.csproj" />
+    <Project Path="src/SecureHive.ErrorOr.Xunit/SecureHive.ErrorOr.Xunit.csproj" />
+    <Project Path="src/SecureHive.ErrorOr/SecureHive.ErrorOr.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <File Path="tests\Directory.Build.props" />
+    <Project Path="tests/SecureHive.ErrorOr.Analyzers.Test/SecureHive.ErrorOr.Analyzers.Test.csproj" />
+    <Project Path="tests/SecureHive.ErrorOr.Http.Test/SecureHive.ErrorOr.Http.Test.csproj" />
+    <Project Path="tests/SecureHive.ErrorOr.Test/SecureHive.ErrorOr.Test.csproj" />
+    <Project Path="tests/SecureHive.ErrorOr.Xunit.Test/SecureHive.ErrorOr.Xunit.Test.csproj" />
   </Folder>
 </Solution>

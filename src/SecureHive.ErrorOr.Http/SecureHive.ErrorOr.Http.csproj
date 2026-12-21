@@ -1,0 +1,16 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Description>ASP.NET Core Minimal API integration for SecureHive.ErrorOr that maps success values and typed errors to HTTP results and RFC 7807 Problem Details responses.</Description>
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App"/>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SecureHive.ErrorOr\SecureHive.ErrorOr.csproj"/>
+  </ItemGroup>
+
+</Project>

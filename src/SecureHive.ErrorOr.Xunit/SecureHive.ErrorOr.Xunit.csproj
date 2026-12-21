@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Description>xUnit assertion helpers for SecureHive.ErrorOr, including success and error state, error content, code, description, metadata, and fail-fast checks.</Description>
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SecureHive.ErrorOr\SecureHive.ErrorOr.csproj"/>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit.v3.assert"/>
+  </ItemGroup>
+
+</Project>

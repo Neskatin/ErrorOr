@@ -2,7 +2,7 @@
 # Workflow: deployment.yml
 #
 # Purpose:
-#   Deployment workflow for Blueprint.Dotnet.
+#   Deployment workflow for SecureHive.ErrorOr.
 #
 # Supports:
 #   - GitHub-hosted runners
@@ -18,7 +18,7 @@
 #     or manual run on main
 #
 # Templates:
-#   - Neskatin/Workflows@v1.0.0
+#   - Neskatin/Workflows@v1.0.1
 # =============================================================================
 
 name: Deployment
@@ -52,8 +52,8 @@ jobs:
   # ============================================================
   version:
     name: "Deployment: Version"
-    if: github.repository != 'Neskatin/Blueprint.Dotnet' && github.ref == 'refs/heads/main' # blueprint-guard
-    uses: Neskatin/Workflows/.github/workflows/build-version.yml@v1.0.0
+    if: github.ref == 'refs/heads/main'
+    uses: Neskatin/Workflows/.github/workflows/build-version.yml@v1.0.1
     with:
       rootDirectory: .
       versionSource: semver
@@ -67,13 +67,12 @@ jobs:
   build:
     name: "Deployment: Build"
     needs: version
-    uses: Neskatin/Workflows/.github/workflows/build-dotnet.yml@v1.0.0
+    uses: Neskatin/Workflows/.github/workflows/build-dotnet.yml@v1.0.1
     with:
       rootDirectory: .
       lint: false
       test: false
       testRunner: mtp
-      nugetLockFile: true
       nugetAuditEnabled: false
       publishTargets: >-
         [
@@ -93,12 +92,12 @@ jobs:
     permissions:
       contents: read
       packages: write
-    uses: Neskatin/Workflows/.github/workflows/publish-nuget-github.yml@v1.0.0
+    uses: Neskatin/Workflows/.github/workflows/publish-nuget-github.yml@v1.0.1
     with:
       artifactName: nuget-packages_deployment
       skipDuplicate: true
       dotnetVersion: ${{ needs.build.outputs.dotnetVersion }}
-      environment: Blueprint.Dotnet
+      environment: ErrorOr
 
   # ============================================================
   # Tag Repository
@@ -109,7 +108,7 @@ jobs:
     needs: [version, publish_nuget]
     permissions:
       contents: write
-    uses: Neskatin/Workflows/.github/workflows/deploy-tag-repository.yml@v1.0.0
+    uses: Neskatin/Workflows/.github/workflows/deploy-tag-repository.yml@v1.0.1
     with:
       tags: >-
         [
@@ -117,4 +116,4 @@ jobs:
           {"customTag": "latest", "annotated": true, "force": true}
         ]
       version: ${{ needs.version.outputs.json }}
-      environment: Blueprint.Dotnet
+      environment: ErrorOr

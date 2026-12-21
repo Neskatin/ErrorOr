@@ -1,232 +1,278 @@
-# Blueprint.Dotnet
+# SecureHive.ErrorOr
 
-[![PR Validation](https://github.com/Neskatin/Blueprint.Dotnet/actions/workflows/pr.yml/badge.svg)](https://github.com/Neskatin/Blueprint.Dotnet/actions/workflows/pr.yml)
-[![Nightly](https://github.com/Neskatin/Blueprint.Dotnet/actions/workflows/nightly.yml/badge.svg)](https://github.com/Neskatin/Blueprint.Dotnet/actions/workflows/nightly.yml)
-[![Deployment](https://github.com/Neskatin/Blueprint.Dotnet/actions/workflows/deployment.yml/badge.svg)](https://github.com/Neskatin/Blueprint.Dotnet/actions/workflows/deployment.yml)
+[![PR Validation](https://github.com/Neskatin/ErrorOr/actions/workflows/pr.yml/badge.svg)](https://github.com/Neskatin/ErrorOr/actions/workflows/pr.yml)
+[![Nightly](https://github.com/Neskatin/ErrorOr/actions/workflows/nightly.yml/badge.svg)](https://github.com/Neskatin/ErrorOr/actions/workflows/nightly.yml)
+[![Deployment](https://github.com/Neskatin/ErrorOr/actions/workflows/deployment.yml/badge.svg)](https://github.com/Neskatin/ErrorOr/actions/workflows/deployment.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-Blueprint/Boilerplate for .NET projects.
+A lightweight, discriminated union library for C# that represents the outcome of an operation as either a **value** or one or more **errors**. Designed for clean, explicit error handling without exceptions.
 
-<!-- blueprint:start -->
-## Using this template
+## Packages
 
-This repository is a GitHub template. It gives a new .NET repository a ready-made
-build setup, CI/CD pipelines, dependency updates, license checks, and AI agent
-instructions, so you can start writing code right away.
+| Package                      | Description                                                                              |
+|------------------------------|------------------------------------------------------------------------------------------|
+| **SecureHive.ErrorOr**       | Core library — `ErrorOr<TValue>`, `ErrorOr<T1, …, T4>`, `Error`, `ErrorType`, and `Result` types. |
+| **SecureHive.ErrorOr.Analyzers** | Roslyn analyzers — enforces explicit and safe consumption of `ErrorOr` results.     |
+| **SecureHive.ErrorOr.Http**  | ASP.NET Core integration — maps `ErrorOr` results to RFC 7807 Problem Details responses. |
+| **SecureHive.ErrorOr.Xunit** | xUnit test helpers — assertions and extensions for testing `ErrorOr` results.            |
 
-### What's included
-
-| Area                 | What you get                                                                                                   |
-|----------------------|----------------------------------------------------------------------------------------------------------------|
-| Build                | .NET 11 SDK pinned in `global.json`, shared `Directory.Build.props`, nullable enabled, warnings as errors      |
-| Packages             | Central package management, transitive pinning, lock files (locked restore in CI)                              |
-| NuGet sources        | `NuGet.config` with nuget.org and GitHub Packages, scoped via package source mapping                           |
-| Tests                | xUnit v3 on Microsoft.Testing.Platform, code coverage and TRX reports preconfigured for everything in `tests/` |
-| Code style           | Extensive `.editorconfig`, enforced with `dotnet format`                                                       |
-| Versioning           | GitVersion (ContinuousDelivery) with `+semver:` commit message bumps                                           |
-| CI/CD                | PR validation, nightly validation with NuGet Audit, deployment to GitHub Packages with repository tags         |
-| Dependency updates   | Renovate configuration for NuGet packages, the .NET SDK, and .NET tools                                        |
-| License compliance   | `nuget-license` with an allow-list of licenses                                                                 |
-| AI agents            | `AGENTS.md` with coding, testing, and architecture rules, referenced by `CLAUDE.md` and `GEMINI.md`            |
-| Developer experience | `Makefile` with shortcuts, issue templates, PR template, changelog                                             |
-
-### Create a new project
-
-1. Click **Use this template** on [GitHub](https://github.com/Neskatin/Blueprint.Dotnet) and create your repository.
-2. Clone the new repository and run the setup script from its root:
-
-   ```bash
-   ./setup.sh
-   ```
-
-   The script asks for a few values and suggests defaults from the folder name,
-   the git remote, and `Directory.Build.props`. To run it without prompts:
-
-   ```bash
-   ./setup.sh --name My.Project --description "My project" --yes
-   ```
-
-   Run `./setup.sh --help` for all options. Execute the script, do not `source` it.
-
-3. Review the changes, then commit and push:
-
-   ```bash
-   git status && git diff
-   git add -A && git commit -m "Initialize My.Project from Blueprint.Dotnet" && git push
-   ```
-
-### What `setup.sh` does
-
-- Replaces the template name, repository URL, and description in all files
-- Renames `Blueprint.Dotnet.slnx` to `<ProjectName>.slnx`
-- Points the GitHub Packages NuGet source to the owner of your repository
-- Updates authors, company, and the license year
-- Enables the GitHub workflows (they are disabled in the template repository itself)
-- Removes this section from the README
-- Optionally, with the GitHub CLI (`gh`): creates the GitHub environment for
-  publishing and sets the default GitHub Actions token to read-only
-- Deletes itself (keep it with `--keep-script`)
-
-Requirements: `bash`, `perl`, and `git`. `gh` (authenticated) and `jq` are optional.
-
-### After setup
-
-- Install the [Mend Renovate GitHub App](https://github.com/apps/renovate) for your repository.
-- Add the Renovate secret `GITHUB_PACKAGES_TOKEN` (classic PAT with `read:packages`)
-  in the [Mend developer portal](https://developer.mend.io).
-- Protect `main` and require the **PR Validation** checks.
-- Add your first projects (see [Project structure](#project-structure)).
-<!-- blueprint:end -->
-
-## Prerequisites
-
-- [.NET SDK 11](https://dotnet.microsoft.com/download) (the exact version is pinned in `global.json`)
-- `make` (optional, for the shortcuts below)
-
-## Getting started
+## Installation
 
 ```bash
-make restore   # restore local tools and NuGet packages
-make build     # build the solution
-make test      # run all tests
+dotnet add package SecureHive.ErrorOr
+dotnet add package SecureHive.ErrorOr.Analyzers
+dotnet add package SecureHive.ErrorOr.Http
+dotnet add package SecureHive.ErrorOr.Xunit
 ```
 
-Before you open a pull request, run all checks at once:
+## Getting Started
 
-```bash
-make check     # restore, build, test, lint, license
+### Creating Successful Results
+
+```csharp
+// Implicit conversion from a value
+ErrorOr<int> result = 42;
+
+// Using the static factory
+ErrorOr<string> result = ErrorOr<string>.Success("hello");
+
+// Semantic result types for common operations
+ErrorOr<Success> result = Result.Success;
+ErrorOr<Created> result = Result.Created;
+ErrorOr<Updated> result = Result.Updated;
+ErrorOr<Deleted> result = Result.Deleted;
 ```
 
-### Make targets
+### Creating Error Results
 
-| Target          | Description                                                  |
-|-----------------|--------------------------------------------------------------|
-| `make help`     | List all targets                                             |
-| `make restore`  | Restore local dotnet tools and NuGet packages                |
-| `make build`    | Build the solution                                           |
-| `make test`     | Run all tests                                                |
-| `make coverage` | Run tests with code coverage and create an HTML report       |
-| `make format`   | Apply code formatting                                        |
-| `make lint`     | Check code formatting without changing files                 |
-| `make license`  | Check the licenses of all NuGet packages                     |
-| `make outdated` | List outdated NuGet packages                                 |
-| `make version`  | Show the version calculated by GitVersion                    |
-| `make clean`    | Remove build output and test results                         |
-| `make check`    | Run all pre-PR checks                                        |
+```csharp
+// Implicit conversion from an Error
+ErrorOr<int> result = Error.NotFound("User.NotFound", "User was not found.");
 
-Use `CONFIGURATION=Release` to build in release mode, e.g. `make build CONFIGURATION=Release`.
+// Multiple errors
+ErrorOr<int> result = new List<Error>
+{
+    Error.Validation("Name.Empty", "Name must not be empty."),
+    Error.Validation("Age.Invalid", "Age must be positive."),
+};
 
-Without `make`, use the `dotnet` CLI directly:
-
-```bash
-dotnet tool restore
-dotnet build
-dotnet test
-dotnet format
+// With metadata
+ErrorOr<int> result = Error.Failure(
+    code: "Order.Limit",
+    description: "Order exceeds maximum.",
+    metadata: new Dictionary<string, object> { { "max", 100 } }
+);
 ```
 
-### Private GitHub Packages
+### Error Origins
 
-Packages matching `SecureHive.*` are restored from GitHub Packages. CI authenticates
-this source automatically. Locally, authenticate once with a personal access token
-with the `read:packages` scope:
+Every error factory automatically captures the caller's source file, line number, and member name through compiler-provided caller information. No runtime stack trace is captured.
 
-```bash
-dotnet nuget update source GitHub -u <github-user> -p <token> --store-password-in-clear-text
+```csharp
+var error = Error.NotFound("User.NotFound", "User was not found.");
+var location = error.Origin;
+Console.WriteLine(location); // /path/to/UserService.cs:87 in GetUserAsync
 ```
 
-On Windows, you can omit `--store-password-in-clear-text`.
+Origin information is excluded from System.Text.Json serialization, error equality, and hashing. `Error.ToString()` retains its existing format; format `error.Origin` explicitly for internal diagnostics.
 
-## Project structure
+`AddToActivity()` and `FailIfError()` include each error's origin in activity events, with structured `error.origin.file`, `error.origin.line`, and `error.origin.member` event tags. `FailIfError()` also includes the first error's origin in the activity status description. HTTP activity error logging includes origins in its configured errors tag.
 
-```text
-.
-├── src/                       # Application and library projects (packed as NuGet packages)
-├── tests/                     # Test projects (xUnit v3, Microsoft.Testing.Platform)
-├── .github/                   # Workflows, issue and pull request templates
-├── Directory.Build.props      # Shared build and package settings
-├── Directory.Packages.props   # Central package versions
-├── global.json                # Pinned .NET SDK and test runner
-├── GitVersion.yml             # Versioning configuration
-├── NuGet.config               # Package sources and source mapping
-├── renovate.json5             # Dependency update configuration
-└── AGENTS.md                  # Instructions for AI coding agents
+Exceptions from `ThrowIfError()`, `ThrowOnlyInDebug()`, and accessing `Value` on a failed result include the errors and their creation locations in the message. These creation locations supplement the exception's normal stack trace, which identifies where the exception was thrown.
+
+The location identifies error creation: cached errors retain their initialization location. Custom factory wrappers must accept and explicitly forward caller information to preserve the original caller. A default `Error` has no origin information.
+
+Adding caller parameters changes the factory signatures; existing compiled consumers must be rebuilt against this version.
+
+### Consuming Results
+
+```csharp
+ErrorOr<User> result = await GetUserAsync(id);
+
+if (result.IsError)
+{
+    // Access errors
+    var firstError = result.FirstError;
+    var allErrors = result.Errors;
+}
+else
+{
+    // Access the value
+    var user = result.Value;
+}
 ```
 
-Conventions:
+### Pattern Matching with `switch`
 
-- Put production projects in `src/` and test projects in `tests/`.
-- Name test projects `<Project>.Test` and `<Project>.IntegrationTest`. They get access
-  to `internal` members of `<Project>` automatically.
-- Projects in `tests/` reference xUnit, code coverage, and TRX reporting automatically.
-  Do not add these packages again.
-- Add package versions only to `Directory.Packages.props`, never to a project file.
-- Commit the `packages.lock.json` files. CI restores in locked mode and fails if
-  they are out of date.
+`ErrorOr` types are C# unions, so you can match them directly. The compiler checks that every case is handled (warning `CS8509`), and matching does not box value types.
 
-Example: add a library and its tests
-
-```bash
-dotnet new classlib -o src/My.Library
-dotnet new console -o tests/My.Library.Test
-dotnet sln add src/My.Library tests/My.Library.Test
-dotnet add tests/My.Library.Test reference src/My.Library
+```csharp
+var message = result switch
+{
+    User user => $"Found {user.Name}",
+    IReadOnlyList<Error> errors => $"Failed: {errors[0].Description}",
+};
 ```
 
-## CI/CD
+A `default` instance holds neither a value nor errors. For reference types it matches the `null` pattern, so add a `null` arm if a result might be uninitialized; otherwise the switch throws `SwitchExpressionException`. For value types such as `ErrorOr<int>`, `default` matches the value case with the default value, as `IsError` and `Value` always have.
 
-All workflows use the reusable workflows from
-[Neskatin/Workflows](https://github.com/Neskatin/Workflows).
+### Pattern Matching with `Match`
 
-| Workflow                                            | Trigger                                    | What it does                                                         |
-|-----------------------------------------------------|--------------------------------------------|----------------------------------------------------------------------|
-| [PR Validation](.github/workflows/pr.yml)           | Pull requests to `main`, manual            | Lint, test, build, and pack (no publishing)                          |
-| [Nightly](.github/workflows/nightly.yml)            | Daily at 02:00 UTC on `main`, manual       | Lint, test, build, and NuGet Audit (fails on high vulnerabilities)   |
-| [Deployment](.github/workflows/deployment.yml)      | Push to `main` with changes in `src/` etc. | Version, pack, publish to GitHub Packages, tag `v<version>` and `latest` |
-
-Publishing and tagging run in the GitHub Environment `Blueprint.Dotnet`. Add protection
-rules there if releases need an approval.
-
-## Versioning
-
-Versions are calculated by [GitVersion](https://gitversion.net) from git history and
-`v`-prefixed tags. By default, each release increments the patch version. To bump a
-different part, add one of these to a commit message (the
-[pull request template](.github/pull_request_template.md) has a block for it):
-
-```text
-+semver: major
-+semver: minor
-+semver: patch
+```csharp
+var message = result.Match(
+    onValue: user => $"Found {user.Name}",
+    onError: errors => $"Failed: {errors[0].Description}"
+);
 ```
 
-Run `make version` to see the version for the current commit.
+### Multiple Result Types
 
-## Dependency updates
+`ErrorOr<T1, T2>`, `ErrorOr<T1, T2, T3>`, and `ErrorOr<T1, T2, T3, T4>` represent one of several success values or errors. Each value is stored in its own field, so value types are never boxed.
 
-[Renovate](https://docs.renovatebot.com) opens pull requests for NuGet packages, the
-.NET SDK in `global.json`, and the tools in `dotnet-tools.json` once a month. Minor
-and patch NuGet updates are grouped, major updates get their own pull request.
-Security updates ignore the schedule. Nothing is merged automatically.
+```csharp
+ErrorOr<Created, Updated> Upsert(User user) =>
+    Exists(user.Id) ? Result.Updated : Result.Created;
 
-## License compliance
+var message = Upsert(user) switch
+{
+    Created => "created",
+    Updated => "updated",
+    IReadOnlyList<Error> errors => errors[0].Description,
+};
 
-`make license` checks all direct and transitive packages against the allowed licenses
-in `nuget-allowed-types.json`. Run it whenever you add or update a package. Use the
-other `nuget-*.json` files to ignore packages or to fix packages with missing or
-wrong license information.
+// Delegate-based alternative
+var text = Upsert(user).Match(
+    onValue1: _ => "created",
+    onValue2: _ => "updated",
+    onError: errors => errors[0].Description
+);
+```
 
-## AI coding agents
+They support the same factories (`Success`, `Failure`), implicit conversions, `IsError`, `Errors`, `FirstError`, activity, and throw helpers as `ErrorOr<TValue>`. They have no `Value` property; use pattern matching or `Match` instead. `Match` throws `InvalidOperationException` on a `default` instance.
 
-`AGENTS.md` contains the rules for coding, testing, architecture, and pull requests.
-`CLAUDE.md` and `GEMINI.md` reference it, so all agents follow the same rules.
-Update `AGENTS.md` when your project's conventions change.
+### Throwing on Errors
 
-## Contributing
+```csharp
+result.ThrowIfError();      // Throws ErrorOrException when errors are present.
+result.ThrowOnlyInDebug();  // Throws only when the call site is compiled with DEBUG.
+```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Record notable changes in
-[CHANGELOG.md](CHANGELOG.md).
+### Error Types
 
-## License
+| ErrorType      | Description                 |
+|----------------|-----------------------------|
+| `Failure`      | General failure             |
+| `Unexpected`   | Unexpected / internal error |
+| `Validation`   | Invalid input               |
+| `Conflict`     | State conflict              |
+| `NotFound`     | Resource not found          |
+| `Unauthorized` | Authentication required     |
+| `Forbidden`    | Insufficient permissions    |
 
-This project is licensed under the [MIT License](LICENSE).
+## Roslyn Analyzers (`SecureHive.ErrorOr.Analyzers`)
+
+The analyzer package reports a warning when an `ErrorOr` result is ignored:
+
+```csharp
+GetUser(id);      // SHEO001
+_ = GetUser(id);  // Explicitly ignored
+```
+
+It also requires `IsError` to prove that the result is successful before `Value` is accessed:
+
+```csharp
+ErrorOr<User> result = GetUser(id);
+
+if (result.IsError)
+    return result.Errors;
+
+var user = result.Value;
+```
+
+| Rule ID   | Description                                                                   |
+|-----------|-------------------------------------------------------------------------------|
+| `SHEO001` | An `ErrorOr` return value must be used or explicitly assigned to discard `_`. |
+| `SHEO002` | `Value` must only be accessed on a path where `IsError` is known to be false.  |
+
+## ASP.NET Core Integration (`SecureHive.ErrorOr.Http`)
+
+Automatically converts `ErrorOr` results into appropriate HTTP responses with Problem Details.
+
+```csharp
+app.MapGet("/users/{id}", async (int id, UserService service) =>
+    (await service.GetUserAsync(id)).MatchResponse()
+);
+```
+
+Errors are also written to `Activity.Current` by default as a newline-separated string:
+
+```csharp
+ErrorOrOptions.ActivityErrorsPropertyName = "error.details";
+ErrorOrOptions.ActivityErrorLoggingEnabled = false;
+```
+
+**Error type → HTTP status code mapping:**
+
+| ErrorType    | HTTP Status               |
+|--------------|---------------------------|
+| Failure      | 412 Precondition Failed   |
+| Unexpected   | 500 Internal Server Error |
+| Validation   | 400 Bad Request           |
+| Conflict     | 409 Conflict              |
+| NotFound     | 404 Not Found             |
+| Unauthorized | 401 Unauthorized          |
+| Forbidden    | 403 Forbidden             |
+
+`MatchResponse()` is also available for `ErrorOr<T1, …, T4>` and maps whichever success value is present:
+
+```csharp
+app.MapPut("/users/{id}", async (int id, User user, UserService service) =>
+    await service.UpsertAsync(id, user).MatchResponse() // ErrorOr<Created, Updated>
+);
+```
+
+Successful result types are also mapped automatically:
+
+| Result Type           | HTTP Response      |
+|-----------------------|--------------------|
+| `Success` / `Updated` | 200 OK             |
+| `Created`             | 201 Created        |
+| `Deleted`             | 204 No Content     |
+| Other values          | 200 OK (with body) |
+
+## xUnit Test Helpers (`SecureHive.ErrorOr.Xunit`)
+
+### Extension Methods
+
+```csharp
+// Throws XunitException if the result contains errors (useful in Arrange/Act steps)
+result.ThrowIfErrorResult();
+```
+
+### Assertions
+
+```csharp
+// Assert error / success state
+AssertErrorOr.IsError(result);
+AssertErrorOr.NotError(result);
+
+// Compare errors
+AssertErrorOr.ErrorsEqual(expected, actual);
+AssertErrorOr.ContainsError(result, Error.NotFound());
+
+// Assert on specific error properties
+AssertErrorOr.IsErrorCode("User.NotFound", result);
+AssertErrorOr.IsErrorDescription("User was not found.", result);
+
+// Assert on metadata
+AssertErrorOr.IsErrorMetadata(new Dictionary<string, object> { { "id", 1 } }, result);
+AssertErrorOr.ContainsErrorMetadata(new Dictionary<string, object> { { "id", 1 } }, result);
+```
+
+## Changelog
+
+For a detailed list of changes and version history, please see the [CHANGELOG.md](./CHANGELOG.md) file.
+
+## Credits
+
+This project is inspired by [ErrorOr](https://github.com/error-or/error-or). Special thanks to its authors and contributors for pioneering the `ErrorOr` pattern in C# and inspiring the design of this library.
