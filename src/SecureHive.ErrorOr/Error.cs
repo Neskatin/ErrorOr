@@ -230,11 +230,12 @@ public readonly record struct Error
         hashCode.Add(Description);
         hashCode.Add(Type);
 
+        // Metadata equality ignores entry order, so combine the entry hashes order-independently.
+        var metadataHashCode = 0;
         foreach (var keyValuePair in Metadata!)
-        {
-            hashCode.Add(keyValuePair.Key);
-            hashCode.Add(keyValuePair.Value);
-        }
+            metadataHashCode += HashCode.Combine(keyValuePair.Key, keyValuePair.Value);
+
+        hashCode.Add(metadataHashCode);
 
         return hashCode.ToHashCode();
     }
@@ -248,7 +249,7 @@ public readonly record struct Error
             return false;
 
         foreach (var keyValuePair in metadata)
-            if (!otherMetadata.TryGetValue(keyValuePair.Key, out var otherValue) || !keyValuePair.Value.Equals(otherValue))
+            if (!otherMetadata.TryGetValue(keyValuePair.Key, out var otherValue) || !Equals(keyValuePair.Value, otherValue))
                 return false;
 
         return true;

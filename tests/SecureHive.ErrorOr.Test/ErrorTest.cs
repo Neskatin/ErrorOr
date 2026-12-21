@@ -448,4 +448,48 @@ public class ErrorTest
         // Assert
         Assert.NotEqual(error1HashCode, error2HashCode);
     }
+
+    [Fact]
+    public void GetHashCode_SameMetadataDifferentInsertionOrder_ReturnsSameHashCode()
+    {
+        // Arrange
+        var error1 = Error.Failure("Code", "Desc", new Dictionary<string, object> { { "a", 1 }, { "b", 2 } });
+        var error2 = Error.Failure("Code", "Desc", new Dictionary<string, object> { { "b", 2 }, { "a", 1 } });
+
+        // Act
+        var error1HashCode = error1.GetHashCode();
+        var error2HashCode = error2.GetHashCode();
+
+        // Assert
+        Assert.Equal(error1, error2);
+        Assert.Equal(error1HashCode, error2HashCode);
+    }
+
+    [Fact]
+    public void Equals_BothWithNullMetadataValue_ReturnsTrue()
+    {
+        // Arrange
+        var error1 = Error.Failure("Code", "Desc", new Dictionary<string, object> { { "key", null! } });
+        var error2 = Error.Failure("Code", "Desc", new Dictionary<string, object> { { "key", null! } });
+
+        // Act
+        var result = error1.Equals(error2);
+
+        // Assert
+        Assert.True(result);
+    }
+
+    [Fact]
+    public void Equals_OneWithNullMetadataValue_ReturnsFalse()
+    {
+        // Arrange
+        var error1 = Error.Failure("Code", "Desc", new Dictionary<string, object> { { "key", null! } });
+        var error2 = Error.Failure("Code", "Desc", new Dictionary<string, object> { { "key", "value" } });
+
+        // Act
+        var result = error1.Equals(error2);
+
+        // Assert
+        Assert.False(result);
+    }
 }

@@ -318,6 +318,64 @@ public class ErrorOrJsonTest
     }
 
     [Fact]
+    public void Deserialize_ErrorsWithNullMetadataValue_ReturnsEqualErrors()
+    {
+        // Arrange
+        const string json = """{"code":"Order.Limit","description":"Too many.","type":"Failure","metadata":{"max":null}}""";
+
+        // Act
+        var error1 = JsonSerializer.Deserialize<Error>(json, _web);
+        var error2 = JsonSerializer.Deserialize<Error>(json, _web);
+
+        // Assert
+        Assert.Equal(error1, error2);
+    }
+
+    [Fact]
+    public void Deserialize_NumberAsStringWithAllowReadingFromString_ReturnsSuccessResult()
+    {
+        // Arrange
+        const string json = """{"value":"5"}""";
+
+        // Act
+        var result = JsonSerializer.Deserialize<ErrorOr<int>>(json, _web);
+
+        // Assert
+        Assert.False(result.IsError);
+        Assert.Equal(5, result.Value);
+    }
+
+    [Fact]
+    public void Serialize_NumberWithWriteAsString_WritesValueAsString()
+    {
+        // Arrange
+        ErrorOr<int> result = 5;
+        var options = new JsonSerializerOptions { NumberHandling = JsonNumberHandling.WriteAsString };
+
+        // Act
+        var json = JsonSerializer.Serialize(result, options);
+
+        // Assert
+        Assert.Equal("""{"Value":"5"}""", json);
+    }
+
+    [Fact]
+    public void Serialize_TwoValueNumberWithWriteAsString_RoundTripsAsString()
+    {
+        // Arrange
+        var result = ErrorOr<int, string>.Success(5);
+        var options = new JsonSerializerOptions { NumberHandling = JsonNumberHandling.WriteAsString | JsonNumberHandling.AllowReadingFromString };
+
+        // Act
+        var json = JsonSerializer.Serialize(result, options);
+        var roundTripped = JsonSerializer.Deserialize<ErrorOr<int, string>>(json, options);
+
+        // Assert
+        Assert.Equal("""{"Value1":"5"}""", json);
+        Assert.Equal(result, roundTripped);
+    }
+
+    [Fact]
     public void Deserialize_ErrorWithoutCode_UsesEmptyStrings()
     {
         // Arrange
