@@ -52,6 +52,7 @@ jobs:
       lint: true
       test: true
       testRunner: mtp
+      nugetLockFile: true
       nugetAuditEnabled: true
       nugetAuditMode: direct
       nugetAuditFailBuild: true
